@@ -1,3 +1,8 @@
+> **Keychron K1 Ultra 8K: whole-keyboard color per layer.**
+> This is Keychron's ZMK fork (branch `rtl8762g`, from
+> [Keychron/zmk](https://github.com/Keychron/zmk/tree/rtl8762g)) with a per-layer RGB
+> color added. Build and flash instructions: [layer-rgb/README.md](layer-rgb/README.md).
+
 # Zephyr™ Mechanical Keyboard (ZMK) Firmware
 
 [![Discord](https://img.shields.io/discord/719497620560543766)](https://zmk.dev/community/discord/invite)
