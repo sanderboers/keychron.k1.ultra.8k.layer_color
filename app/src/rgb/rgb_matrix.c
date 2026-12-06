@@ -18,6 +18,11 @@
 uint8_t rgb_regions[RGB_MATRIX_LED_COUNT];
 #endif
 
+#ifdef CONFIG_KEYCHRON_LAYER_RGB
+#include <zmk/keymap.h>
+#include "layer_rgb_colors.h"
+#endif
+
 LOG_MODULE_DECLARE(zmk, CONFIG_ZMK_LOG_LEVEL);
 bool led_eff_indicators(effect_params_t *params);
 void save_rgb_matrix_config(void);
@@ -294,6 +299,22 @@ static void zmk_rgb_task_flush(uint8_t effect) {
 #ifdef CONFIG_KEYCHRON_RGB_ENABLE
 rgb_config_t back_rgb_config = {0};
 #endif
+#ifdef CONFIG_KEYCHRON_LAYER_RGB
+static void layer_rgb_render(effect_params_t *params) {
+    uint8_t layer = zmk_keymap_highest_layer_active();
+    if (layer >= ARRAY_SIZE(layer_rgb_colors)) {
+        return;
+    }
+
+    HSV hsv = {layer_rgb_colors[layer].h, layer_rgb_colors[layer].s, rgb_matrix_config.hsv.v};
+    RGB rgb = rgb_matrix_hsv_to_rgb(hsv);
+
+    RGB_MATRIX_USE_LIMITS_ITER(min, max, params->iter - 1);
+    for (uint8_t i = min; i < max; i++) {
+        zmk_rgb_matrix_set_color(i, rgb.r, rgb.g, rgb.b);
+    }
+}
+#endif
 void zmk_rgb_matrix_task(void) {
     zmk_rgb_task_timers();
 
@@ -341,6 +362,12 @@ void zmk_rgb_matrix_task(void) {
     case RGB_STATE_RENDER:
         zmk_rgb_task_render(effect);
         if (effect) {
+#ifdef CONFIG_KEYCHRON_LAYER_RGB
+            // 0x3f is the battery/pairing indicator mode, which must stay visible
+            if (effect != 0x3f) {
+                layer_rgb_render(&rgb_effect_params);
+            }
+#endif
             if (rgb_task_state == RGB_STATE_FLUSH) { // ensure we only draw basic indicators once
                                                      // rendering is finished
                 zmk_rgb_matrix_indicators();

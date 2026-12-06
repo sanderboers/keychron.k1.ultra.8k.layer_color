@@ -20,6 +20,11 @@ config ENABLE_NKRO_LED_FLASH
 config KEYCHRON_RGB_ENABLE
     bool
 
+config KEYCHRON_LAYER_RGB
+    bool "Fill the whole RGB matrix with a per-layer color"
+    help
+      The shield must provide layer_rgb_colors.h with the layer color table.
+
 config SNAP_CLICK_ENABLE
     bool
 

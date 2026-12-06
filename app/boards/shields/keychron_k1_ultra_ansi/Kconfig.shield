@@ -5,6 +5,7 @@ config SHIELD_KEYCHRON_K1_ULTRA_ANSI
     def_bool $(shields_list_contains,keychron_k1_ultra_ansi)
     select SHIELD_KEYCHRON_V1MAX  
     select KEYCHRON_RGB_ENABLE
+    select KEYCHRON_LAYER_RGB
     select SNAP_CLICK_ENABLE
     select RETAIL_DEMO_ENABLE
     select ADAPATIVE_NKRO
